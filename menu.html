@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Menu at Noir & Gold Café - espresso, signature coffee, desserts, and brunch.">
+  <title>Menu | Noir & Gold Café</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="site">
+  <header class="site-header">
+    <nav class="site-nav site-nav--sticky" aria-label="Primary">
+      <div class="site-nav__inner">
+        <a class="site-nav__logo" href="index.html" aria-label="Noir & Gold Café Home">Noir &amp; Gold Café</a>
+        <ul class="site-nav__links">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Home</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">About</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="menu.html" aria-current="page">Menu</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="experience.html">Experience</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <section class="page-hero page-hero--menu" aria-labelledby="menu-hero-title">
+      <div class="container page-hero__content">
+        <h1 class="page-hero__title" id="menu-hero-title">Curated Menu</h1>
+        <p class="page-hero__subtitle">From refined espresso rituals to indulgent desserts and elegant brunch plates.</p>
+      </div>
+    </section>
+
+    <section class="menu-header" aria-labelledby="menu-header-title">
+      <div class="menu-header__inner container">
+        <div class="menu-header__content">
+          <h2 class="menu-header__title" id="menu-header-title">Crafted for Every Moment</h2>
+          <p class="menu-header__text">Our offerings are balanced between classic precision and modern flavor expression.</p>
+        </div>
+        <article class="menu-featured">
+          <div class="menu-featured__image" role="img" aria-label="Featured item placeholder image"></div>
+          <h3 class="menu-featured__title">Featured: Noir Gold Affogato</h3>
+          <p class="menu-featured__desc">Vanilla bean gelato, double espresso, caramel dust, and gold-hued crisp.</p>
+          <p class="menu-featured__price">$9.50</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-category" aria-labelledby="espresso-bar-title">
+      <div class="menu-category__inner container">
+        <h2 class="menu-category__title" id="espresso-bar-title">Espresso Bar</h2>
+        <ul class="menu-list">
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/noir-espresso.jpg" alt="Noir Espresso" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Noir Espresso</h3>
+                  <span class="menu-list__price">$4.50</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-noir-espresso">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-noir-espresso" hidden>
+                  <p class="menu-list__desc">Single-origin shot with dark cocoa and toasted almond finish.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/ristretto-duo.jpg" alt="Ristretto Duo" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Ristretto Duo</h3>
+                  <span class="menu-list__price">$5.20</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-ristretto-duo">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-ristretto-duo" hidden>
+                  <p class="menu-list__desc">Short, concentrated twin pull for bold aromatic depth.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/macchiato-classico.jpg" alt="Macchiato Classico" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Macchiato Classico</h3>
+                  <span class="menu-list__price">$5.80</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-macchiato-classico">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-macchiato-classico" hidden>
+                  <p class="menu-list__desc">Velvet microfoam over intense espresso for balanced strength.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-category" aria-labelledby="signature-coffee-title">
+      <div class="menu-category__inner container">
+        <h2 class="menu-category__title" id="signature-coffee-title">Signature Coffee</h2>
+        <ul class="menu-list">
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/golden-latte.jpg" alt="Golden Latte" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Golden Latte</h3>
+                  <span class="menu-list__price">$6.00</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-golden-latte">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-golden-latte" hidden>
+                  <p class="menu-list__desc">Turmeric-honey infusion with silky milk and warm spice notes.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/velvet-mocha.jpg" alt="Velvet Mocha" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Velvet Mocha</h3>
+                  <span class="menu-list__price">$6.50</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-velvet-mocha">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-velvet-mocha" hidden>
+                  <p class="menu-list__desc">Dark chocolate ganache blended with espresso and steamed milk.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/noir-honey-flat-white.jpg" alt="Noir Honey Flat White" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Noir Honey Flat White</h3>
+                  <span class="menu-list__price">$6.20</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-noir-honey-flat-white">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-noir-honey-flat-white" hidden>
+                  <p class="menu-list__desc">Double ristretto, microfoam milk, and subtle floral honey.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-category" aria-labelledby="cold-collection-title">
+      <div class="menu-category__inner container">
+        <h2 class="menu-category__title" id="cold-collection-title">Cold Collection</h2>
+        <ul class="menu-list">
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/nitro-noir.jpg" alt="Nitro Noir" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Nitro Noir</h3>
+                  <span class="menu-list__price">$6.40</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-nitro-noir">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-nitro-noir" hidden>
+                  <p class="menu-list__desc">Creamy nitrogen-infused cold brew with velvety texture.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/amber-tonic-espresso.jpg" alt="Amber Tonic Espresso" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Amber Tonic Espresso</h3>
+                  <span class="menu-list__price">$6.10</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-amber-tonic-espresso">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-amber-tonic-espresso" hidden>
+                  <p class="menu-list__desc">Espresso over tonic with citrus peel and botanical lift.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/iced-velvet-latte.jpg" alt="Iced Velvet Latte" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Iced Velvet Latte</h3>
+                  <span class="menu-list__price">$6.30</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-iced-velvet-latte">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-iced-velvet-latte" hidden>
+                  <p class="menu-list__desc">Chilled espresso latte layered with caramelized cream.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-category" aria-labelledby="desserts-title">
+      <div class="menu-category__inner container">
+        <h2 class="menu-category__title" id="desserts-title">Desserts</h2>
+        <ul class="menu-list">
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/gold-dust-tiramisu.jpg" alt="Gold Dust Tiramisu" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Gold Dust Tiramisu</h3>
+                  <span class="menu-list__price">$8.20</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-gold-dust-tiramisu">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-gold-dust-tiramisu" hidden>
+                  <p class="menu-list__desc">Mascarpone layers, espresso sponge, and cocoa veil.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/dark-velvet-tart.jpg" alt="Dark Velvet Tart" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Dark Velvet Tart</h3>
+                  <span class="menu-list__price">$8.80</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-dark-velvet-tart">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-dark-velvet-tart" hidden>
+                  <p class="menu-list__desc">Bittersweet chocolate tart with toasted hazelnut praline.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/citrus-creme-choux.jpg" alt="Citrus Crème Choux" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Citrus Crème Choux</h3>
+                  <span class="menu-list__price">$7.90</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-citrus-creme-choux">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-citrus-creme-choux" hidden>
+                  <p class="menu-list__desc">Light choux pastry filled with vanilla-citrus cream.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu-category" aria-labelledby="brunch-title">
+      <div class="menu-category__inner container">
+        <h2 class="menu-category__title" id="brunch-title">Brunch / Breakfast</h2>
+        <ul class="menu-list">
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/brioche-royale-toast.jpg" alt="Brioche Royale Toast" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Brioche Royale Toast</h3>
+                  <span class="menu-list__price">$12.50</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-brioche-royale-toast">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-brioche-royale-toast" hidden>
+                  <p class="menu-list__desc">Golden brioche, seasonal fruits, vanilla cream, and maple glaze.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/avocado-noir.jpg" alt="Avocado Noir" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Avocado Noir</h3>
+                  <span class="menu-list__price">$11.80</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-avocado-noir">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-avocado-noir" hidden>
+                  <p class="menu-list__desc">Sourdough, smashed avocado, poached egg, and chili threads.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="menu-list__item">
+            <article class="menu-product">
+              <div class="menu-product__media">
+                <img class="media-image" src="images/menu/smoked-salmon-croissant.jpg" alt="Smoked Salmon Croissant" loading="lazy">
+              </div>
+              <div class="menu-product__content">
+                <div class="menu-list__head">
+                  <h3 class="menu-list__name">Smoked Salmon Croissant</h3>
+                  <span class="menu-list__price">$13.20</span>
+                </div>
+                <button class="menu-product__toggle" type="button" aria-expanded="false" aria-controls="desc-smoked-salmon-croissant">
+                  <span class="menu-product__toggle-icon" aria-hidden="true">+</span>
+                  <span class="menu-product__toggle-text">Descriere</span>
+                </button>
+                <div class="menu-product__details" id="desc-smoked-salmon-croissant" hidden>
+                  <p class="menu-list__desc">Buttery croissant, herb cream cheese, and cured salmon ribbons.</p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand-block">
+        <h2 class="site-footer__brand">Noir &amp; Gold Café</h2>
+        <p class="site-footer__address">Address: 123 Luxury Avenue, City, Country</p>
+      </div>
+      <div class="site-footer__hours-block">
+        <h3 class="site-footer__heading">Hours</h3>
+        <p class="site-footer__text">Mon - Fri: 07:00 - 22:00</p>
+        <p class="site-footer__text">Sat - Sun: 08:00 - 23:00</p>
+      </div>
+      <div class="site-footer__social-block">
+        <h3 class="site-footer__heading">Social</h3>
+        <ul class="site-footer__social-list">
+          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Instagram placeholder">Instagram</a></li>
+          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Facebook placeholder">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
+  </footer>
+  <script src="js/menu-interactions.js" defer></script>
+</body>
+</html>

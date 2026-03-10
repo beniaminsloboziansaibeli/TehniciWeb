@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact and reservations for Noir & Gold Café.">
+  <title>Contact | Noir & Gold Café</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="site">
+  <header class="site-header">
+    <nav class="site-nav site-nav--sticky" aria-label="Primary">
+      <div class="site-nav__inner">
+        <a class="site-nav__logo" href="index.html" aria-label="Noir & Gold Café Home">Noir &amp; Gold Café</a>
+        <ul class="site-nav__links">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Home</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">About</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="menu.html">Menu</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="experience.html">Experience</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <section class="page-hero page-hero--contact" aria-labelledby="contact-hero-title">
+      <div class="container page-hero__content">
+        <h1 class="page-hero__title" id="contact-hero-title">Reserve &amp; Contact</h1>
+        <p class="page-hero__subtitle">Book your table and let us craft your next Noir &amp; Gold moment.</p>
+      </div>
+    </section>
+
+    <section class="contact-reservation" aria-labelledby="reservation-title">
+      <div class="contact-reservation__inner container">
+        <h2 class="contact-reservation__title" id="reservation-title">Reservation Form</h2>
+        <form class="reservation-form" action="#" method="post">
+          <div class="reservation-form__grid">
+            <div class="reservation-form__field">
+              <label class="reservation-form__label" for="name">Full Name</label>
+              <input class="reservation-form__input" type="text" id="name" name="name" required>
+            </div>
+            <div class="reservation-form__field">
+              <label class="reservation-form__label" for="email-phone">Email or Phone</label>
+              <input class="reservation-form__input" type="text" id="email-phone" name="email-phone" required>
+            </div>
+            <div class="reservation-form__field">
+              <label class="reservation-form__label" for="date">Date</label>
+              <input class="reservation-form__input" type="date" id="date" name="date" required>
+            </div>
+            <div class="reservation-form__field">
+              <label class="reservation-form__label" for="time">Time</label>
+              <input class="reservation-form__input" type="time" id="time" name="time" required>
+            </div>
+            <div class="reservation-form__field">
+              <label class="reservation-form__label" for="guests">Guests</label>
+              <input class="reservation-form__input" type="number" id="guests" name="guests" min="1" max="20" required>
+            </div>
+            <div class="reservation-form__field">
+              <label class="reservation-form__label" for="area">Preferred Area</label>
+              <select class="reservation-form__input" id="area" name="area" required>
+                <option value="" selected disabled>Select area</option>
+                <option value="main-lounge">Main Lounge</option>
+                <option value="window">Window Seating</option>
+                <option value="private-corner">Private Corner</option>
+                <option value="outdoor">Outdoor Terrace</option>
+              </select>
+            </div>
+          </div>
+          <div class="reservation-form__field reservation-form__field--full">
+            <label class="reservation-form__label" for="message">Message</label>
+            <textarea class="reservation-form__input reservation-form__textarea" id="message" name="message" rows="5" placeholder="Special requests or notes"></textarea>
+          </div>
+          <button class="btn btn--primary reservation-form__submit" type="submit">Submit Reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-info" aria-labelledby="contact-info-title">
+      <div class="contact-info__inner container">
+        <h2 class="contact-info__title" id="contact-info-title">Contact Info</h2>
+        <div class="contact-info__grid">
+          <article class="contact-info__card">
+            <h3 class="contact-info__card-title">Call</h3>
+            <p class="contact-info__card-text">+00 123 456 789</p>
+          </article>
+          <article class="contact-info__card">
+            <h3 class="contact-info__card-title">Email</h3>
+            <p class="contact-info__card-text">hello@noirgoldcafe.com</p>
+          </article>
+          <article class="contact-info__card">
+            <h3 class="contact-info__card-title">Visit</h3>
+            <p class="contact-info__card-text">123 Luxury Avenue, City, Country</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-map" aria-labelledby="contact-map-title">
+      <div class="contact-map__inner container">
+        <h2 class="contact-map__title" id="contact-map-title">Find Us</h2>
+        <div class="contact-map__placeholder" role="img" aria-label="Map placeholder"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand-block">
+        <h2 class="site-footer__brand">Noir &amp; Gold Café</h2>
+        <p class="site-footer__address">Address: 123 Luxury Avenue, Chisinau, Moldova</p>
+      </div>
+      <div class="site-footer__hours-block">
+        <h3 class="site-footer__heading">Hours</h3>
+        <p class="site-footer__text">Mon - Fri: 07:00 - 22:00</p>
+        <p class="site-footer__text">Sat - Sun: 08:00 - 23:00</p>
+      </div>
+      <div class="site-footer__social-block">
+        <h3 class="site-footer__heading">Social</h3>
+        <ul class="site-footer__social-list">
+          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Instagram placeholder">Instagram</a></li>
+          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Facebook placeholder">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
+  </footer>
+</body>
+</html>

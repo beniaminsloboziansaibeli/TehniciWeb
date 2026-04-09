@@ -20,6 +20,7 @@
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contact.html" aria-current="page">Contact</a></li>
         </ul>
         <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
+        <button class="site-nav__lang-btn" type="button" data-language-toggle aria-label="Switch language">RO</button>
       </div>
     </nav>
   </header>
@@ -99,8 +100,14 @@
 
     <section class="contact-map" aria-labelledby="contact-map-title">
       <div class="contact-map__inner container">
-        <h2 class="contact-map__title" id="contact-map-title">Find Us</h2>
-        <div class="contact-map__placeholder" role="img" aria-label="Map placeholder"></div>
+        <div class="contact-map__header">
+          <h2 class="contact-map__title" id="contact-map-title">Find Us</h2>
+          <a class="contact-map__link" href="https://share.google/BTKUhqY5dVCspcnUY" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+        </div>
+        <p class="contact-map__location">123 Luxury Avenue, Chisinau, Moldova</p>
+        <div class="contact-map__frame-wrap">
+          <iframe class="contact-map__frame" title="Google Maps location for Noir &amp; Gold Café" src="https://www.google.com/maps?q=123%20Luxury%20Avenue%2C%20Chisinau%2C%20Moldova&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
     </section>
   </main>
@@ -126,5 +133,6 @@
     </div>
     <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
   </footer>
+  <script src="js/language-switcher.js" defer></script>
 </body>
 </html>

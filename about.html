@@ -20,6 +20,7 @@
           <li class="site-nav__item"><a class="site-nav__link" href="contact.html">Contact</a></li>
         </ul>
         <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
+        <button class="site-nav__lang-btn" type="button" data-language-toggle aria-label="Switch language">RO</button>
       </div>
     </nav>
   </header>
@@ -38,7 +39,9 @@
           <h2 class="about-story__title" id="about-story-title">Story</h2>
           <p class="about-story__text">Noir &amp; Gold Café began with a simple vision: pair exceptional coffee with refined design and warm service. Every cup is prepared with precision, every detail chosen to create an experience that feels both intimate and elevated.</p>
         </div>
-        <div class="about-story__image" role="img" aria-label="Story placeholder image"></div>
+        <div class="about-story__image" role="img" aria-label="Story placeholder image">
+          <img class="about-story__media" src="images/staff.jpg" alt="Staff" loading="lazy">
+        </div>
       </div>
     </section>
 
@@ -47,18 +50,30 @@
         <h2 class="about-values__title" id="about-values-title">Values</h2>
         <div class="about-values__grid">
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value1.png" alt="Noir Espresso" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Craft First</h3>
             <p class="about-values__card-text">Intentional brewing and culinary precision in every service.</p>
           </article>
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value2.png" alt="Velvet Mocha" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Guest-Centered</h3>
             <p class="about-values__card-text">Personal hospitality designed around comfort and elegance.</p>
           </article>
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value3.png" alt="Noir Honey Flat White" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Quality Sourcing</h3>
             <p class="about-values__card-text">Thoughtfully selected beans and ingredients from trusted partners.</p>
           </article>
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value4.jpg" alt="Nitro Noir" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Atmosphere</h3>
             <p class="about-values__card-text">A distinct setting where mornings glow and evenings linger.</p>
           </article>
@@ -68,7 +83,9 @@
 
     <section class="about-origin" aria-labelledby="about-origin-title">
       <div class="about-origin__inner container">
-        <div class="about-origin__image" role="img" aria-label="Origin placeholder image"></div>
+        <div class="about-origin__image" role="img" aria-label="Origin placeholder image">
+          <img class="about-origin__media" src="images/menu/smoked-salmon-croissant.png" alt="Smoked Salmon Croissant" loading="lazy">
+        </div>
         <div class="about-origin__content">
           <h2 class="about-origin__title" id="about-origin-title">Origin</h2>
           <p class="about-origin__text">Our coffee program celebrates single-origin character and seasonal profiles. From origin to cup, we focus on transparency, freshness, and a flavor experience that feels both bold and balanced.</p>
@@ -112,5 +129,6 @@
     </div>
     <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
   </footer>
+  <script src="js/language-switcher.js" defer></script>
 </body>
 </html>

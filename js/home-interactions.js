@@ -147,8 +147,19 @@ const setupHeroRandomLink = () => {
   const localPages = ['about.html', 'menu.html', 'experience.html', 'contact.html'];
   const randomPage = localPages[Math.floor(Math.random() * localPages.length)];
 
+  const labels = {
+    en: 'Discover a random page',
+    ro: 'Descopera o pagina aleatoare'
+  };
+
+  const updateLinkLabel = () => {
+    const activeLanguage = document.documentElement.lang === 'ro' ? 'ro' : 'en';
+    randomLink.textContent = labels[activeLanguage];
+  };
+
   randomLink.href = randomPage;
-  randomLink.textContent = `Discover ${randomPage.replace('.html', '')}`;
+  updateLinkLabel();
+  document.addEventListener('languagechange', updateLinkLabel);
 };
 
 document.addEventListener('DOMContentLoaded', () => {

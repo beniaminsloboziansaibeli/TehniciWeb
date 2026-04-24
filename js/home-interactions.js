@@ -144,7 +144,7 @@ const setupHeroRandomLink = () => {
     return;
   }
 
-  const localPages = ['about.html', 'menu.html', 'experience.html', 'contact.html'];
+  const localPages = ['about.php', 'menu.php', 'experience.php', 'reserve.php'];
   const randomPage = localPages[Math.floor(Math.random() * localPages.length)];
 
   const labels = {

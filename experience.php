@@ -1,31 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Experience Noir & Gold Café - moments, events, and guest stories.">
-  <title>Experience | Noir & Gold Café</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="site">
-  <header class="site-header">
-    <nav class="site-nav site-nav--sticky" aria-label="Primary">
-      <div class="site-nav__inner">
-        <a class="site-nav__logo" href="index.html" aria-label="Noir & Gold Café Home">Noir &amp; Gold Café</a>
-        <ul class="site-nav__links">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Home</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="about.html">About</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="menu.html">Menu</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="experience.html" aria-current="page">Experience</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contact.html">Contact</a></li>
-        </ul>
-        <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
-        <button class="site-nav__lang-btn" type="button" data-language-toggle aria-label="Switch language">RO</button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="site-main">
+<?php
+$pageTitle = 'Experience | Noir & Gold Cafe';
+$pageDescription = 'Experience Noir & Gold Cafe - moments, events, and guest stories.';
+$currentPage = 'experience';
+include __DIR__ . '/partials/header.php';
+?>
     <section class="page-hero page-hero--experience" aria-labelledby="experience-hero-title">
       <div class="container page-hero__content">
         <h1 class="page-hero__title" id="experience-hero-title">A Day at Noir &amp; Gold</h1>
@@ -159,32 +137,7 @@
       <div class="experience-cta__inner container">
         <h2 class="experience-cta__title" id="experience-cta-title">Reserve Your Experience</h2>
         <p class="experience-cta__subtitle">Let us prepare a table for your next visit.</p>
-        <a class="btn btn--primary" href="contact.html">Reserve a Table</a>
+        <a class="btn btn--primary" href="reserve.php">Reserve a Table</a>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <div class="site-footer__brand-block">
-        <h2 class="site-footer__brand">Noir &amp; Gold Café</h2>
-        <p class="site-footer__address">Address: 123 Luxury Avenue, City, Country</p>
-      </div>
-      <div class="site-footer__hours-block">
-        <h3 class="site-footer__heading">Hours</h3>
-        <p class="site-footer__text">Mon - Fri: 07:00 - 22:00</p>
-        <p class="site-footer__text">Sat - Sun: 08:00 - 23:00</p>
-      </div>
-      <div class="site-footer__social-block">
-        <h3 class="site-footer__heading">Social</h3>
-        <ul class="site-footer__social-list">
-          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Instagram placeholder">Instagram</a></li>
-          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Facebook placeholder">Facebook</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
-  </footer>
-  <script src="js/language-switcher.js" defer></script>
-</body>
-</html>
+<?php include __DIR__ . '/partials/footer.php'; ?>

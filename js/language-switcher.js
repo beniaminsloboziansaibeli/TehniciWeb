@@ -47,7 +47,7 @@ const COMMON_TRANSLATIONS = {
 };
 
 const PAGE_TRANSLATIONS = {
-  'index.html': {
+  'index.php': {
     title: {
       en: 'Noir & Gold Cafe | Modern-Luxury Cafe',
       ro: 'Noir & Gold Cafe | Cafenea Modern-Luxury'
@@ -145,7 +145,7 @@ const PAGE_TRANSLATIONS = {
       }
     ]
   },
-  'about.html': {
+  'about.php': {
     title: {
       en: 'About | Noir & Gold Cafe',
       ro: 'Despre | Noir & Gold Cafe'
@@ -267,7 +267,7 @@ const PAGE_TRANSLATIONS = {
       }
     ]
   },
-  'contact.html': {
+  'reserve.php': {
     title: {
       en: 'Contact | Noir & Gold Cafe',
       ro: 'Contact | Noir & Gold Cafe'
@@ -293,9 +293,13 @@ const PAGE_TRANSLATIONS = {
         en: 'Full Name',
         ro: 'Nume Complet'
       },
-      'label[for="email-phone"]': {
-        en: 'Email or Phone',
-        ro: 'Email sau Telefon'
+      'label[for="phone"]': {
+        en: 'Phone',
+        ro: 'Telefon'
+      },
+      'label[for="email"]': {
+        en: 'Email (optional)',
+        ro: 'Email (optional)'
       },
       'label[for="date"]': {
         en: 'Date',
@@ -333,7 +337,7 @@ const PAGE_TRANSLATIONS = {
         en: 'Outdoor Terrace',
         ro: 'Terasa Exterioara'
       },
-      'label[for="message"]': {
+      'label[for="note"]': {
         en: 'Message',
         ro: 'Mesaj'
       },
@@ -398,7 +402,7 @@ const PAGE_TRANSLATIONS = {
     ],
     useContactAddress: true
   },
-  'experience.html': {
+  'experience.php': {
     title: {
       en: 'Experience | Noir & Gold Cafe',
       ro: 'Experienta | Noir & Gold Cafe'
@@ -552,7 +556,7 @@ const PAGE_TRANSLATIONS = {
       }
     ]
   },
-  'menu.html': {
+  'menu.php': {
     title: {
       en: 'Menu | Noir & Gold Cafe',
       ro: 'Meniu | Noir & Gold Cafe'
@@ -673,7 +677,7 @@ const PAGE_TRANSLATIONS = {
 const getPageName = () => {
   const path = window.location.pathname;
   const file = path.substring(path.lastIndexOf('/') + 1);
-  return file || 'index.html';
+  return file || 'index.php';
 };
 
 const getStoredLanguage = () => {
@@ -710,7 +714,7 @@ const setAttr = (selector, attr, value) => {
 
 const applyCommonTranslations = (language, pageName) => {
   const footerAddressSelector = '.site-footer__address';
-  const addressValues = pageName === 'contact.html'
+  const addressValues = pageName === 'reserve.php'
     ? COMMON_TRANSLATIONS.footer.addressContact
     : COMMON_TRANSLATIONS.footer.address;
 

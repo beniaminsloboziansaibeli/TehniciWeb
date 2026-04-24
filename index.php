@@ -1,31 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Noir & Gold Café - Modern luxury coffee, artisan desserts, and evening lounge atmosphere.">
-  <title>Noir & Gold Café | Modern-Luxury Café</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="site">
-  <header class="site-header">
-    <nav class="site-nav site-nav--sticky" aria-label="Primary">
-      <div class="site-nav__inner">
-        <a class="site-nav__logo" href="index.html" aria-label="Noir & Gold Café Home">Noir &amp; Gold Café</a>
-        <ul class="site-nav__links">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Home</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="about.html">About</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="menu.html">Menu</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="experience.html">Experience</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contact.html">Contact</a></li>
-        </ul>
-        <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
-        <button class="site-nav__lang-btn" type="button" data-language-toggle aria-label="Switch language">RO</button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="site-main">
+<?php
+$pageTitle = 'Noir & Gold Cafe | Modern-Luxury Cafe';
+$pageDescription = 'Noir & Gold Cafe - Modern luxury coffee, artisan desserts, and evening lounge atmosphere.';
+$currentPage = 'index';
+include __DIR__ . '/partials/header.php';
+?>
     <section class="hero hero--bg" aria-labelledby="hero-title">
       <div class="hero__overlay"></div>
       <div class="hero__content">
@@ -33,10 +11,10 @@
         <h1 class="hero__title" id="hero-title">Noir Nights, Golden Mornings</h1>
         <p class="hero__subtitle">Elevated coffee rituals, artisan creations, and an atmosphere designed for unforgettable moments.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="menu.html">Explore Menu</a>
-          <a class="btn btn--secondary" href="contact.html">Reserve a Table</a>
+          <a class="btn btn--primary" href="menu.php">Explore Menu</a>
+          <a class="btn btn--secondary" href="reserve.php">Reserve a Table</a>
         </div>
-        <a class="hero__random-link" data-random-local-link href="about.html">Discover a random page</a>
+        <a class="hero__random-link" data-random-local-link href="about.php">Discover a random page</a>
       </div>
     </section>
 
@@ -170,31 +148,9 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <div class="site-footer__brand-block">
-        <h2 class="site-footer__brand">Noir &amp; Gold Café</h2>
-        <p class="site-footer__address">Address: 123 Luxury Avenue, City, Country</p>
-      </div>
-      <div class="site-footer__hours-block">
-        <h3 class="site-footer__heading">Hours</h3>
-        <p class="site-footer__text">Mon - Fri: 07:00 - 22:00</p>
-        <p class="site-footer__text">Sat - Sun: 08:00 - 23:00</p>
-      </div>
-      <div class="site-footer__social-block">
-        <h3 class="site-footer__heading">Social</h3>
-        <ul class="site-footer__social-list">
-          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Instagram placeholder">Instagram</a></li>
-          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Facebook placeholder">Facebook</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
-  </footer>
-
-  <script src="js/language-switcher.js" defer></script>
-  <script src="js/home-interactions.js"></script>
-</body>
-</html>
+<?php
+$pageScripts = [
+    ['src' => 'js/home-interactions.js', 'defer' => false],
+];
+include __DIR__ . '/partials/footer.php';
+?>

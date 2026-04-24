@@ -751,6 +751,22 @@ p {
     margin-top: 1rem;
 }
 
+.reservation-form__success {
+    margin-bottom: 0.9rem;
+    border: 1px solid rgba(214, 177, 106, 0.5);
+    border-radius: var(--radius-sm);
+    background: rgba(214, 177, 106, 0.12);
+    padding: 0.75rem 0.9rem;
+    color: var(--text);
+}
+
+.error {
+    margin-top: 0.2rem;
+    color: #ffd1d1;
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
 .contact-info__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

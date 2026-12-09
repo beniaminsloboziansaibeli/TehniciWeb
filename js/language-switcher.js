@@ -242,19 +242,19 @@ const PAGE_TRANSLATIONS = {
         }
       },
       {
-        selector: '.about-story__image',
-        attr: 'aria-label',
+        selector: '.about-story__image img',
+        attr: 'alt',
         values: {
-          en: 'Story placeholder image',
-          ro: 'Imagine reprezentativa poveste'
+          en: 'Our team behind the bar',
+          ro: 'Echipa noastra la bar'
         }
       },
       {
-        selector: '.about-origin__image',
-        attr: 'aria-label',
+        selector: '.about-origin__image img',
+        attr: 'alt',
         values: {
-          en: 'Origin placeholder image',
-          ro: 'Imagine reprezentativa origine'
+          en: 'Smoked Salmon Croissant',
+          ro: 'Croissant cu somon afumat'
         }
       },
       {
@@ -531,27 +531,27 @@ const PAGE_TRANSLATIONS = {
         }
       },
       {
-        selector: '.experience-card:nth-of-type(1) .experience-card__image',
-        attr: 'aria-label',
+        selector: '.experience-card:nth-of-type(1) .experience-card__image img',
+        attr: 'alt',
         values: {
-          en: 'Morning Ritual placeholder image',
-          ro: 'Imagine ritual de dimineata'
+          en: 'Morning Ritual',
+          ro: 'Ritualul diminetii'
         }
       },
       {
-        selector: '.experience-card:nth-of-type(2) .experience-card__image',
-        attr: 'aria-label',
+        selector: '.experience-card:nth-of-type(2) .experience-card__image img',
+        attr: 'alt',
         values: {
-          en: 'Afternoon Focus placeholder image',
-          ro: 'Imagine focus de dupa-amiaza'
+          en: 'Afternoon Focus',
+          ro: 'Concentrare de dupa-amiaza'
         }
       },
       {
-        selector: '.experience-card:nth-of-type(3) .experience-card__image',
-        attr: 'aria-label',
+        selector: '.experience-card:nth-of-type(3) .experience-card__image img',
+        attr: 'alt',
         values: {
-          en: 'Evening Lounge placeholder image',
-          ro: 'Imagine lounge de seara'
+          en: 'Evening Lounge',
+          ro: 'Lounge de seara'
         }
       }
     ]

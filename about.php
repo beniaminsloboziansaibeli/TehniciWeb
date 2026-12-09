@@ -17,7 +17,7 @@ include __DIR__ . '/partials/header.php';
           <h2 class="about-story__title" id="about-story-title">Story</h2>
           <p class="about-story__text">Noir &amp; Gold Café began with a simple vision: pair exceptional coffee with refined design and warm service. Every cup is prepared with precision, every detail chosen to create an experience that feels both intimate and elevated.</p>
         </div>
-        <div class="about-story__image" role="img" aria-label="Story placeholder image">
+        <div class="about-story__image">
           <img class="about-story__media" src="images/staff.webp" alt="Our team behind the bar" fetchpriority="high">
         </div>
       </div>
@@ -61,7 +61,7 @@ include __DIR__ . '/partials/header.php';
 
     <section class="about-origin" aria-labelledby="about-origin-title">
       <div class="about-origin__inner container">
-        <div class="about-origin__image" role="img" aria-label="Origin placeholder image">
+        <div class="about-origin__image">
           <img class="about-origin__media" src="images/menu/smoked-salmon-croissant.webp" alt="Smoked Salmon Croissant" loading="lazy">
         </div>
         <div class="about-origin__content">

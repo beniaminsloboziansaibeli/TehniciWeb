@@ -1,30 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Noir & Gold Café - our story, values, and origin.">
-  <title>About | Noir & Gold Café</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="site">
-  <header class="site-header">
-    <nav class="site-nav site-nav--sticky" aria-label="Primary">
-      <div class="site-nav__inner">
-        <a class="site-nav__logo" href="index.html" aria-label="Noir & Gold Café Home">Noir &amp; Gold Café</a>
-        <ul class="site-nav__links">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Home</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="about.html" aria-current="page">About</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="menu.html">Menu</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="experience.html">Experience</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contact.html">Contact</a></li>
-        </ul>
-        <a class="site-nav__reserve-btn" href="contact.html">Reserve</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="site-main">
+<?php
+$pageTitle = 'About | Noir & Gold Cafe';
+$pageDescription = 'About Noir & Gold Cafe - our story, values, and origin.';
+$currentPage = 'about';
+include __DIR__ . '/partials/header.php';
+?>
     <section class="page-hero page-hero--about" aria-labelledby="about-hero-title">
       <div class="container page-hero__content">
         <h1 class="page-hero__title" id="about-hero-title">Our Story in Noir &amp; Gold</h1>
@@ -38,7 +17,9 @@
           <h2 class="about-story__title" id="about-story-title">Story</h2>
           <p class="about-story__text">Noir &amp; Gold Café began with a simple vision: pair exceptional coffee with refined design and warm service. Every cup is prepared with precision, every detail chosen to create an experience that feels both intimate and elevated.</p>
         </div>
-        <div class="about-story__image" role="img" aria-label="Story placeholder image"></div>
+        <div class="about-story__image" role="img" aria-label="Story placeholder image">
+          <img class="about-story__media" src="images/staff.jpg" alt="Staff" loading="lazy">
+        </div>
       </div>
     </section>
 
@@ -47,18 +28,30 @@
         <h2 class="about-values__title" id="about-values-title">Values</h2>
         <div class="about-values__grid">
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value1.png" alt="Noir Espresso" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Craft First</h3>
             <p class="about-values__card-text">Intentional brewing and culinary precision in every service.</p>
           </article>
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value2.png" alt="Velvet Mocha" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Guest-Centered</h3>
             <p class="about-values__card-text">Personal hospitality designed around comfort and elegance.</p>
           </article>
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value3.png" alt="Noir Honey Flat White" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Quality Sourcing</h3>
             <p class="about-values__card-text">Thoughtfully selected beans and ingredients from trusted partners.</p>
           </article>
           <article class="about-values__card">
+            <div class="about-values__card-media">
+              <img class="about-values__card-image" src="images/Value/value4.jpg" alt="Nitro Noir" loading="lazy">
+            </div>
             <h3 class="about-values__card-title">Atmosphere</h3>
             <p class="about-values__card-text">A distinct setting where mornings glow and evenings linger.</p>
           </article>
@@ -68,7 +61,9 @@
 
     <section class="about-origin" aria-labelledby="about-origin-title">
       <div class="about-origin__inner container">
-        <div class="about-origin__image" role="img" aria-label="Origin placeholder image"></div>
+        <div class="about-origin__image" role="img" aria-label="Origin placeholder image">
+          <img class="about-origin__media" src="images/menu/smoked-salmon-croissant.png" alt="Smoked Salmon Croissant" loading="lazy">
+        </div>
         <div class="about-origin__content">
           <h2 class="about-origin__title" id="about-origin-title">Origin</h2>
           <p class="about-origin__text">Our coffee program celebrates single-origin character and seasonal profiles. From origin to cup, we focus on transparency, freshness, and a flavor experience that feels both bold and balanced.</p>
@@ -86,31 +81,7 @@
       <div class="about-cta__inner container">
         <h2 class="about-cta__title" id="about-cta-title">Discover the Menu</h2>
         <p class="about-cta__subtitle">Explore signature coffee, elegant desserts, and seasonal favorites.</p>
-        <a class="btn btn--primary" href="menu.html">Explore Menu</a>
+        <a class="btn btn--primary" href="menu.php">Explore Menu</a>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <div class="site-footer__brand-block">
-        <h2 class="site-footer__brand">Noir &amp; Gold Café</h2>
-        <p class="site-footer__address">Address: 123 Luxury Avenue, City, Country</p>
-      </div>
-      <div class="site-footer__hours-block">
-        <h3 class="site-footer__heading">Hours</h3>
-        <p class="site-footer__text">Mon - Fri: 07:00 - 22:00</p>
-        <p class="site-footer__text">Sat - Sun: 08:00 - 23:00</p>
-      </div>
-      <div class="site-footer__social-block">
-        <h3 class="site-footer__heading">Social</h3>
-        <ul class="site-footer__social-list">
-          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Instagram placeholder">Instagram</a></li>
-          <li class="site-footer__social-item"><a class="site-footer__social-link" href="#" aria-label="Facebook placeholder">Facebook</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="site-footer__copyright">&copy; 2026 Noir &amp; Gold Café. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+<?php include __DIR__ . '/partials/footer.php'; ?>

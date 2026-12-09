@@ -1,11 +1,11 @@
-# Noir & Gold Café — site de prezentare
+# Noir & Gold Café — showcase website
 
-**Online:** https://beniaminsloboziansaibeli.github.io/TehniciWeb/
+**Live:** https://beniaminsloboziansaibeli.github.io/TehniciWeb/
 
-Site de prezentare pentru o cafenea, cu cinci pagini (acasă, despre noi, meniu, experiență, rezervări și contact), făcut la disciplina **Tehnici Web** (UTM).
+A five-page website for a café (home, our story, menu, experience, reservations & contact), built for the **Web Techniques** course at the Technical University of Moldova (UTM).
 
-- HTML semantic și accesibil (titluri legate prin `aria-labelledby`)
-- CSS propriu, fără framework, design responsive
-- JavaScript pentru interacțiunile din pagina principală și filtrarea meniului
+- Semantic, accessible HTML (headings linked via `aria-labelledby`)
+- Hand-written CSS, no framework, responsive design
+- JavaScript for the home page interactions and menu filtering
 
 **Stack:** HTML5 · CSS3 · JavaScript

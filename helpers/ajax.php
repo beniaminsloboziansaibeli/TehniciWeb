@@ -1,7 +1,4 @@
 <?php
-/**
- * Small helpers for AJAX / JSON responses.
- */
 
 function is_ajax_request(): bool
 {

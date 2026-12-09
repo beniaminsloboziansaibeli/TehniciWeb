@@ -1,13 +1,9 @@
 <?php
-/**
- * Reservations File Handler with CRUD Operations
- */
+
 
 require_once __DIR__ . '/../config.php';
 
-/**
- * Read all reservations from JSON file
- */
+
 function read_reservations() {
     if (!file_exists(RESERVATIONS_FILE)) {
         return [];
@@ -36,11 +32,9 @@ function read_reservations() {
     return is_array($data) ? $data : [];
 }
 
-/**
- * Write reservations to JSON file (atomic operation)
- */
+
 function write_reservations($reservations) {
-    // Ensure data directory exists
+
     if (!is_dir(DATA_DIR)) {
         mkdir(DATA_DIR, 0755, true);
     }
@@ -77,9 +71,7 @@ function write_reservations($reservations) {
     }
 }
 
-/**
- * Get reservation by ID
- */
+
 function get_reservation_by_id($id) {
     $reservations = read_reservations();
     
@@ -92,9 +84,7 @@ function get_reservation_by_id($id) {
     return null;
 }
 
-/**
- * Update reservation
- */
+
 function update_reservation($id, $updates) {
     $reservations = read_reservations();
     $found = false;
@@ -202,9 +192,7 @@ function sort_reservations(&$reservations, $sort_by = 'created_at', $order = 'de
     });
 }
 
-/**
- * Export reservations to CSV
- */
+
 function export_to_csv($reservations) {
     $headers = ['ID', 'Created At', 'Name', 'Phone', 'Email', 'Date', 'Time', 'Guests', 'Area', 'Note', 'Status'];
     
@@ -236,9 +224,7 @@ function export_to_csv($reservations) {
     return $csv;
 }
 
-/**
- * Validate reservation data
- */
+
 function validate_reservation_update($data) {
     $errors = [];
     

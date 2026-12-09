@@ -1,18 +1,18 @@
 Adaugă aici imaginile pentru produsele din meniu.
 
-Nume de fișiere folosite în menu.html:
-- noir-espresso.png
-- ristretto-duo.png
-- macchiato-classico.png
-- golden-latte.png
-- velvet-mocha.png
-- noir-honey-flat-white.png
-- nitro-noir.png
-- amber-tonic-espresso.png
-- iced-velvet-latte.png
-- gold-dust-tiramisu.png
-- dark-velvet-tart.png
-- citrus-creme-choux.png
-- brioche-royale-toast.png
-- avocado-noir.png
-- smoked-salmon-croissant.png
+Nume de fișiere folosite în data/products.json (gestionate din panoul admin):
+- noir-espresso.webp
+- ristretto-duo.webp
+- macchiato-classico.webp
+- golden-latte.webp
+- velvet-mocha.webp
+- noir-honey-flat-white.webp
+- nitro-noir.webp
+- amber-tonic-espresso.webp
+- iced-velvet-latte.webp
+- gold-dust-tiramisu.webp
+- dark-velvet-tart.webp
+- citrus-creme-choux.webp
+- brioche-royale-toast.webp
+- avocado-noir.webp
+- smoked-salmon-croissant.webp

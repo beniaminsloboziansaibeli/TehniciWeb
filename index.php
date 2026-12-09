@@ -2,6 +2,7 @@
 $pageTitle = 'Noir & Gold Cafe | Modern-Luxury Cafe';
 $pageDescription = 'Noir & Gold Cafe - Modern luxury coffee, artisan desserts, and evening lounge atmosphere.';
 $currentPage = 'index';
+$extraHeadMarkup = '<link rel="preload" as="image" href="images/interior.webp" fetchpriority="high">';
 include __DIR__ . '/partials/header.php';
 ?>
     <section class="hero hero--bg" aria-labelledby="hero-title">
@@ -24,7 +25,7 @@ include __DIR__ . '/partials/header.php';
         <div class="highlights__grid">
           <article class="product-card">
             <div class="product-card__image product-card__image--espresso">
-              <img class="media-image" src="images/espresso.png" alt="Noir Espresso" loading="lazy">
+              <img class="media-image" src="images/espresso.webp" alt="Noir Espresso" loading="lazy">
             </div>
             <h3 class="product-card__name">Noir Espresso</h3>
             <p class="product-card__desc">Intense single-origin shot with dark cocoa finish.</p>
@@ -33,7 +34,7 @@ include __DIR__ . '/partials/header.php';
 
           <article class="product-card">
             <div class="product-card__image product-card__image--latte">
-              <img class="media-image" src="images/golden-latte.png" alt="Golden Latte" loading="lazy">
+              <img class="media-image" src="images/golden-latte.webp" alt="Golden Latte" loading="lazy">
             </div>
             <h3 class="product-card__name">Golden Latte</h3>
             <p class="product-card__desc">Velvety turmeric-honey latte with warm spice notes.</p>
@@ -42,7 +43,7 @@ include __DIR__ . '/partials/header.php';
 
           <article class="product-card">
             <div class="product-card__image product-card__image--mocha">
-              <img class="media-image" src="images/velvet-mocha.png" alt="Velvet Mocha" loading="lazy">
+              <img class="media-image" src="images/velvet-mocha.webp" alt="Velvet Mocha" loading="lazy">
             </div>
             <h3 class="product-card__name">Velvet Mocha</h3>
             <p class="product-card__desc">Silky chocolate mocha finished with soft cream.</p>
@@ -59,7 +60,7 @@ include __DIR__ . '/partials/header.php';
           <p class="atmosphere__text">From polished brass details to ambient evening lighting, Noir &amp; Gold Café blends refined design with intimate comfort for every visit.</p>
         </div>
         <div class="atmosphere__image atmosphere__image--video">
-          <video class="atmosphere__video is-active" autoplay muted loop playsinline webkit-playsinline preload="auto">
+          <video class="atmosphere__video is-active" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="images/atmosphere-poster.webp">
             <source src="images/atmosphere-loop.mp4" type="video/mp4">
           </video>
         </div>
@@ -72,19 +73,19 @@ include __DIR__ . '/partials/header.php';
         <div class="promise__grid">
           <article class="promise-card">
             <div class="promise-card__icon">
-              <img class="promise-card__icon-image" src="images/single-origin_beans.jpg" alt="Single-origin beans icon" loading="lazy">
+              <img class="promise-card__icon-image" src="images/single-origin_beans.webp" alt="Single-origin beans icon" loading="lazy">
             </div>
             <h3 class="promise-card__heading">Single-origin beans</h3>
           </article>
           <article class="promise-card">
             <div class="promise-card__icon">
-              <img class="promise-card__icon-image" src="images/artisan_desserts.jpg" alt="Artisan desserts icon" loading="lazy">
+              <img class="promise-card__icon-image" src="images/artisan_desserts.webp" alt="Artisan desserts icon" loading="lazy">
             </div>
             <h3 class="promise-card__heading">Artisan desserts</h3>
           </article>
           <article class="promise-card">
             <div class="promise-card__icon">
-              <img class="promise-card__icon-image" src="images/evening_lounge_vibe.jpg" alt="Evening lounge vibe icon" loading="lazy">
+              <img class="promise-card__icon-image" src="images/evening_lounge_vibe.webp" alt="Evening lounge vibe icon" loading="lazy">
             </div>
             <h3 class="promise-card__heading">Evening lounge vibe</h3>
           </article>
@@ -100,46 +101,46 @@ include __DIR__ . '/partials/header.php';
             <div class="gallery__track">
               <div class="gallery__page">
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/interior_1.jpg" alt="Gallery image 1" loading="lazy">
+                  <img class="media-image" src="images/gallery/interior_1.webp" alt="Gallery image 1" loading="lazy">
                 </figure>
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/interior_2.jpg" alt="Gallery image 2" loading="lazy">
+                  <img class="media-image" src="images/gallery/interior_2.webp" alt="Gallery image 2" loading="lazy">
                 </figure>
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/interior_3.jpg" alt="Gallery image 3" loading="lazy">
-                </figure>
-              </div>
-              <div class="gallery__page">
-                <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/interior_4.jpg" alt="Gallery image 4" loading="lazy">
-                </figure>
-                <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/table_1.jpg" alt="Gallery image 5" loading="lazy">
-                </figure>
-                <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/table_2.jpg" alt="Gallery image 6" loading="lazy">
+                  <img class="media-image" src="images/gallery/interior_3.webp" alt="Gallery image 3" loading="lazy">
                 </figure>
               </div>
               <div class="gallery__page">
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/terrace_1.jpg" alt="Gallery image 7" loading="lazy">
+                  <img class="media-image" src="images/gallery/interior_4.webp" alt="Gallery image 4" loading="lazy">
                 </figure>
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/terrace_2.jpg" alt="Gallery image 8" loading="lazy">
+                  <img class="media-image" src="images/gallery/table_1.webp" alt="Gallery image 5" loading="lazy">
                 </figure>
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/terrace_3.jpg" alt="Gallery image 9" loading="lazy">
+                  <img class="media-image" src="images/gallery/table_2.webp" alt="Gallery image 6" loading="lazy">
                 </figure>
               </div>
               <div class="gallery__page">
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/terrace_morning_1.jpg" alt="Gallery image 10" loading="lazy">
+                  <img class="media-image" src="images/gallery/terrace_1.webp" alt="Gallery image 7" loading="lazy">
                 </figure>
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/terrace_morning_2.jpg.jpg" alt="Gallery image 11" loading="lazy">
+                  <img class="media-image" src="images/gallery/terrace_2.webp" alt="Gallery image 8" loading="lazy">
                 </figure>
                 <figure class="gallery__slide">
-                  <img class="media-image" src="images/gallery/interior_1.jpg" alt="Gallery image 12" loading="lazy">
+                  <img class="media-image" src="images/gallery/terrace_3.webp" alt="Gallery image 9" loading="lazy">
+                </figure>
+              </div>
+              <div class="gallery__page">
+                <figure class="gallery__slide">
+                  <img class="media-image" src="images/gallery/terrace_morning_1.webp" alt="Gallery image 10" loading="lazy">
+                </figure>
+                <figure class="gallery__slide">
+                  <img class="media-image" src="images/gallery/terrace_morning_2.webp" alt="Gallery image 11" loading="lazy">
+                </figure>
+                <figure class="gallery__slide">
+                  <img class="media-image" src="images/gallery/interior_1.webp" alt="Gallery image 12" loading="lazy">
                 </figure>
               </div>
             </div>

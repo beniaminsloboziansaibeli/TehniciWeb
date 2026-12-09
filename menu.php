@@ -37,10 +37,12 @@ include __DIR__ . '/partials/header.php';
           <p class="menu-header__text">Our offerings are balanced between classic precision and modern flavor expression.</p>
         </div>
         <article class="menu-featured">
-          <div class="menu-featured__image" role="img" aria-label="Featured item placeholder image"></div>
-          <h3 class="menu-featured__title">Featured: Noir Gold Affogato</h3>
-          <p class="menu-featured__desc">Vanilla bean gelato, double espresso, caramel dust, and gold-hued crisp.</p>
-          <p class="menu-featured__price">$9.50</p>
+          <div class="menu-featured__image">
+            <img class="media-image" src="images/menu/golden-latte.webp" alt="Golden Latte" fetchpriority="high">
+          </div>
+          <h3 class="menu-featured__title">Featured: Golden Latte</h3>
+          <p class="menu-featured__desc">Turmeric-honey infusion with silky milk and warm spice notes.</p>
+          <p class="menu-featured__price">$6.00</p>
         </article>
       </div>
     </section>

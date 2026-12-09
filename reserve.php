@@ -4,11 +4,22 @@ $pageDescription = 'Contact and reservations for Noir & Gold Cafe.';
 $currentPage = 'reserve';
 $footerAddress = 'Address: 123 Luxury Avenue, Chisinau, Moldova';
 
+require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/helpers/ajax.php';
+require_once __DIR__ . '/helpers/admin-auth.php';
+require_once __DIR__ . '/helpers/csrf.php';
+require_once __DIR__ . '/helpers/rate-limit.php';
+require_once __DIR__ . '/helpers/reservations-handler.php';
+
+// Session is needed for the CSRF token (same secure cookie settings as the admin).
+start_admin_session();
 
 $errors = [];
-$allowedAreas = ['main-lounge', 'window', 'private-corner', 'outdoor'];
 $isAjaxRequest = is_ajax_request();
+
+// Anti-spam: at most 5 reservations per visitor (IP) per hour.
+const RESERVATION_RATE_MAX = 5;
+const RESERVATION_RATE_WINDOW = 3600;
 
 $formData = [
     'name' => '',
@@ -36,143 +47,98 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $formData[$key] = isset($_POST[$key]) ? normalizeInput((string) $_POST[$key]) : '';
     }
 
-    if (mb_strlen($formData['name']) < 2) {
-        $errors['name'] = 'Name is required and must have at least 2 characters.';
+    // Honeypot: the "website" field is hidden from people; bots tend to fill it in.
+    // Pretend success so the bot learns nothing, but save nothing.
+    $isBot = trim((string) ($_POST['website'] ?? '')) !== '';
+
+    if (!validate_csrf_token()) {
+        $errors['form'] = 'Your session has expired. Please reload the page and try again.';
+    } elseif (!$isBot && rate_limit_exceeded('reservation', RESERVATION_RATE_MAX, RESERVATION_RATE_WINDOW)) {
+        $errors['form'] = 'Too many reservations from this connection. Please try again later or call us.';
     }
 
-    if (!preg_match('/^[+\d\s\-()]{6,24}$/', $formData['phone'])) {
-        $errors['phone'] = 'Phone is required and must contain only digits, spaces, +, -, or parentheses.';
-    }
+    if (!$errors && !$isBot) {
+        if (mb_strlen($formData['name']) < 2 || mb_strlen($formData['name']) > 80) {
+            $errors['name'] = 'Name is required and must have 2 to 80 characters.';
+        }
 
-    if ($formData['email'] !== '' && filter_var($formData['email'], FILTER_VALIDATE_EMAIL) === false) {
-        $errors['email'] = 'Please provide a valid email address.';
-    }
+        if (!preg_match('/^[+\d\s\-()]{6,24}$/', $formData['phone'])) {
+            $errors['phone'] = 'Phone is required and must contain only digits, spaces, +, -, or parentheses.';
+        }
 
-    $date = DateTime::createFromFormat('Y-m-d', $formData['date']);
-    $dateIsValid = $date && $date->format('Y-m-d') === $formData['date'];
-    if (!$dateIsValid) {
-        $errors['date'] = 'Date is required and must be in YYYY-MM-DD format.';
-    } else {
-        $today = new DateTime('today');
-        if ($date < $today) {
+        if ($formData['email'] !== '' && filter_var($formData['email'], FILTER_VALIDATE_EMAIL) === false) {
+            $errors['email'] = 'Please provide a valid email address.';
+        }
+
+        $date = DateTime::createFromFormat('!Y-m-d', $formData['date']);
+        if (!$date || $date->format('Y-m-d') !== $formData['date']) {
+            $errors['date'] = 'Date is required and must be in YYYY-MM-DD format.';
+        } elseif ($date < new DateTime('today')) {
             $errors['date'] = 'Date cannot be in the past.';
         }
-    }
 
-    if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $formData['time'])) {
-        $errors['time'] = 'Time is required and must be in HH:MM format.';
-    } else {
-        $opening = DateTime::createFromFormat('H:i', '07:00');
-        $closing = DateTime::createFromFormat('H:i', '22:00');
-        $selectedTime = DateTime::createFromFormat('H:i', $formData['time']);
-        if (!$selectedTime || $selectedTime < $opening || $selectedTime > $closing) {
-            $errors['time'] = 'Reservation time must be between 07:00 and 22:00.';
+        if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $formData['time'])) {
+            $errors['time'] = 'Time is required and must be in HH:MM format.';
+        } elseif ($formData['time'] < OPENING_HOURS_START || $formData['time'] > OPENING_HOURS_END) {
+            $errors['time'] = sprintf('Reservation time must be between %s and %s.', OPENING_HOURS_START, OPENING_HOURS_END);
         }
-    }
 
-    if (!filter_var($formData['guests'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]])) {
-        $errors['guests'] = 'Guests must be a number between 1 and 12.';
-    }
+        if (!filter_var($formData['guests'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 12]])) {
+            $errors['guests'] = 'Guests must be a number between 1 and 12.';
+        }
 
-    if (!in_array($formData['area'], $allowedAreas, true)) {
-        $errors['area'] = 'Please select a preferred area.';
-    }
+        if (!array_key_exists($formData['area'], RESERVATION_AREAS)) {
+            $errors['area'] = 'Please select a preferred area.';
+        }
 
-    if (mb_strlen($formData['note']) > 300) {
-        $errors['note'] = 'Message can contain at most 300 characters.';
+        if (mb_strlen($formData['note']) > 300) {
+            $errors['note'] = 'Message can contain at most 300 characters.';
+        }
     }
 
     if (!$errors) {
-        $dataDir = __DIR__ . '/data';
-        $dataFile = $dataDir . '/reservations.json';
+        if (!$isBot) {
+            $saved = append_reservation([
+                'id' => bin2hex(random_bytes(8)),
+                'created_at' => gmdate(DATE_ATOM),
+                'name' => $formData['name'],
+                'phone' => $formData['phone'],
+                'email' => $formData['email'] !== '' ? $formData['email'] : null,
+                'date' => $formData['date'],
+                'time' => $formData['time'],
+                'guests' => (int) $formData['guests'],
+                'area' => $formData['area'],
+                'note' => $formData['note'] !== '' ? $formData['note'] : null,
+                'status' => 'new',
+            ]);
 
-        if (!is_dir($dataDir)) {
-            mkdir($dataDir, 0775, true);
-        }
-
-        if (!file_exists($dataFile)) {
-          file_put_contents($dataFile, "[]\n", LOCK_EX);
-        }
-
-        $reservation = [
-            'id' => bin2hex(random_bytes(8)),
-            'created_at' => gmdate(DATE_ATOM),
-            'name' => $formData['name'],
-            'phone' => $formData['phone'],
-            'email' => $formData['email'] !== '' ? $formData['email'] : null,
-            'date' => $formData['date'],
-            'time' => $formData['time'],
-            'guests' => (int) $formData['guests'],
-            'area' => $formData['area'],
-            'note' => $formData['note'] !== '' ? $formData['note'] : null,
-            'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? substr((string) $_SERVER['HTTP_USER_AGENT'], 0, 255) : null,
-            'ip' => isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : null,
-        ];
-
-        $fileHandle = fopen($dataFile, 'c+');
-        if ($fileHandle === false) {
-          $errors['form'] = 'Could not open reservations storage. Please try again.';
-        } else {
-          try {
-            if (!flock($fileHandle, LOCK_EX)) {
-              $errors['form'] = 'Could not lock reservations storage. Please try again.';
+            if ($saved) {
+                rate_limit_hit('reservation', RESERVATION_RATE_WINDOW);
             } else {
-              rewind($fileHandle);
-              $raw = stream_get_contents($fileHandle);
-              $raw = is_string($raw) ? trim($raw) : '';
-
-              if ($raw === '') {
-                $reservations = [];
-              } else {
-                $decoded = json_decode($raw, true);
-                if (!is_array($decoded)) {
-                  $reservations = [];
-                } elseif (array_is_list($decoded)) {
-                  $reservations = $decoded;
-                } else {
-                  // If file contains a single object, normalize it as an array of one record.
-                  $reservations = [$decoded];
-                }
-              }
-
-              $reservations[] = $reservation;
-              $encoded = json_encode($reservations, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-
-              if ($encoded === false) {
-                $errors['form'] = 'Could not encode reservation data. Please try again.';
-              } else {
-                rewind($fileHandle);
-                if (!ftruncate($fileHandle, 0) || fwrite($fileHandle, $encoded . PHP_EOL) === false) {
-                  $errors['form'] = 'Could not save reservation. Please try again.';
-                }
-              }
+                $errors['form'] = 'Could not save reservation. Please try again.';
             }
-          } finally {
-            flock($fileHandle, LOCK_UN);
-            fclose($fileHandle);
-          }
         }
 
         if (!isset($errors['form'])) {
-          if ($isAjaxRequest) {
-            json_response([
-              'success' => true,
-              'message' => 'Reservation submitted successfully. We will contact you soon.',
-              'reloadRegion' => false,
-            ]);
-          }
+            if ($isAjaxRequest) {
+                json_response([
+                    'success' => true,
+                    'message' => 'Reservation submitted successfully. We will contact you soon.',
+                    'reloadRegion' => false,
+                ]);
+            }
 
-          header('Location: reserve.php?success=1', true, 303);
-          exit;
+            header('Location: reserve.php?success=1', true, 303);
+            exit;
         }
     }
 
     if ($isAjaxRequest && !empty($errors)) {
-      json_response([
-        'success' => false,
-        'message' => $errors['form'] ?? 'Please fix the highlighted fields and try again.',
-        'errors' => $errors,
-      ], 422);
+        json_response([
+            'success' => false,
+            'message' => $errors['form'] ?? 'Please fix the highlighted fields and try again.',
+            'errors' => $errors,
+        ], 422);
     }
 }
 
@@ -197,6 +163,11 @@ include __DIR__ . '/partials/header.php';
           <?php endif; ?>
         </div>
         <form class="reservation-form" action="reserve.php" method="post" novalidate data-ajax-form data-ajax-reset-on-success>
+          <?= csrf_field() ?>
+          <div class="reservation-form__hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <div class="reservation-form__grid">
             <div class="reservation-form__field">
               <label class="reservation-form__label" for="name">Full Name</label>
@@ -220,7 +191,7 @@ include __DIR__ . '/partials/header.php';
             </div>
             <div class="reservation-form__field">
               <label class="reservation-form__label" for="time">Time</label>
-              <input class="reservation-form__input" type="time" id="time" name="time" required value="<?= h($formData['time']) ?>">
+              <input class="reservation-form__input" type="time" id="time" name="time" min="<?= h(OPENING_HOURS_START) ?>" max="<?= h(OPENING_HOURS_END) ?>" required value="<?= h($formData['time']) ?>">
               <div class="error" data-field-error-for="time" <?= isset($errors['time']) ? '' : 'hidden' ?>><?= isset($errors['time']) ? h($errors['time']) : '' ?></div>
             </div>
             <div class="reservation-form__field">
@@ -232,10 +203,9 @@ include __DIR__ . '/partials/header.php';
               <label class="reservation-form__label" for="area">Preferred Area</label>
               <select class="reservation-form__input" id="area" name="area" required>
                 <option value="" <?= $formData['area'] === '' ? 'selected' : '' ?> disabled>Select area</option>
-                <option value="main-lounge" <?= $formData['area'] === 'main-lounge' ? 'selected' : '' ?>>Main Lounge</option>
-                <option value="window" <?= $formData['area'] === 'window' ? 'selected' : '' ?>>Window Seating</option>
-                <option value="private-corner" <?= $formData['area'] === 'private-corner' ? 'selected' : '' ?>>Private Corner</option>
-                <option value="outdoor" <?= $formData['area'] === 'outdoor' ? 'selected' : '' ?>>Outdoor Terrace</option>
+                <?php foreach (RESERVATION_AREAS as $areaValue => $areaLabel): ?>
+                <option value="<?= h($areaValue) ?>" <?= $formData['area'] === $areaValue ? 'selected' : '' ?>><?= h($areaLabel) ?></option>
+                <?php endforeach; ?>
               </select>
               <div class="error" data-field-error-for="area" <?= isset($errors['area']) ? '' : 'hidden' ?>><?= isset($errors['area']) ? h($errors['area']) : '' ?></div>
             </div>

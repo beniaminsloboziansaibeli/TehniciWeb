@@ -1,0 +1,2 @@
+# No direct web access: these files are only used by the PHP code.
+Require all denied

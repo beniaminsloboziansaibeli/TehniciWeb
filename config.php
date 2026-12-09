@@ -3,10 +3,16 @@
  * Application Configuration
  */
 
-// Admin credentials (use password_hash to generate new ones)
-// Default: admin / admin123 (change in production!)
-define('ADMIN_USERNAME', 'admin');
-define('ADMIN_PASSWORD_HASH', '$2y$12$/yKSo4CtRsZsWKiLxah/iOv6/fTtsjTbyfwiM6QIqkls5GWM9dSji'); // password: admin123
+// Admin credentials.
+// On a real server set ADMIN_USERNAME / ADMIN_PASSWORD_HASH as environment variables
+// (generate the hash with: php -r "echo password_hash('your-password', PASSWORD_DEFAULT);").
+// Without them the local demo login is admin / admin123.
+define('ADMIN_USERNAME', getenv('ADMIN_USERNAME') ?: 'admin');
+define('ADMIN_PASSWORD_HASH', getenv('ADMIN_PASSWORD_HASH') ?: '$2y$12$/yKSo4CtRsZsWKiLxah/iOv6/fTtsjTbyfwiM6QIqkls5GWM9dSji');
+
+// Login protection: after this many failed attempts the IP must wait.
+define('LOGIN_MAX_ATTEMPTS', 5);
+define('LOGIN_LOCKOUT_SECONDS', 900); // 15 minutes
 
 // Data storage path
 define('DATA_DIR', __DIR__ . '/data');

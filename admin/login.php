@@ -6,6 +6,7 @@
 require_once __DIR__ . '/../helpers/admin-auth.php';
 require_once __DIR__ . '/../helpers/csrf.php';
 require_once __DIR__ . '/../helpers/ajax.php';
+require_once __DIR__ . '/../helpers/rate-limit.php';
 
 start_admin_session();
 
@@ -24,6 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validate CSRF token
     if (!validate_csrf_token()) {
         $error = 'Security token invalid. Please try again.';
+    } elseif (rate_limit_exceeded('login', LOGIN_MAX_ATTEMPTS, LOGIN_LOCKOUT_SECONDS)) {
+        $error = 'Too many failed attempts. Please wait 15 minutes and try again.';
     } else {
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
@@ -31,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($username) || empty($password)) {
             $error = 'Please enter both username and password.';
         } elseif (authenticate($username, $password)) {
+            rate_limit_reset('login');
             if ($isAjaxRequest) {
                 json_response([
                     'success' => true,
@@ -42,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: /admin/', true, 302);
             exit;
         } else {
+            rate_limit_hit('login', LOGIN_LOCKOUT_SECONDS);
             $error = 'Invalid username or password.';
         }
     }

@@ -40,6 +40,9 @@
         <div class="reservation-form__message" data-form-message>
                             </div>
         <form class="reservation-form" action="reserve.html" method="post" novalidate data-ajax-form data-ajax-reset-on-success>
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <div class="reservation-form__grid">
             <div class="reservation-form__field">
               <label class="reservation-form__label" for="name">Full Name</label>
@@ -63,7 +66,7 @@
             </div>
             <div class="reservation-form__field">
               <label class="reservation-form__label" for="time">Time</label>
-              <input class="reservation-form__input" type="time" id="time" name="time" required value="">
+              <input class="reservation-form__input" type="time" id="time" name="time" min="07:00" max="22:00" required value="">
               <div class="error" data-field-error-for="time" hidden></div>
             </div>
             <div class="reservation-form__field">
@@ -75,11 +78,11 @@
               <label class="reservation-form__label" for="area">Preferred Area</label>
               <select class="reservation-form__input" id="area" name="area" required>
                 <option value="" selected disabled>Select area</option>
-                <option value="main-lounge" >Main Lounge</option>
-                <option value="window" >Window Seating</option>
-                <option value="private-corner" >Private Corner</option>
-                <option value="outdoor" >Outdoor Terrace</option>
-              </select>
+                                <option value="window" >Window Seating</option>
+                                <option value="main-lounge" >Main Lounge</option>
+                                <option value="private-corner" >Private Corner</option>
+                                <option value="outdoor" >Outdoor Terrace</option>
+                              </select>
               <div class="error" data-field-error-for="area" hidden></div>
             </div>
           </div>

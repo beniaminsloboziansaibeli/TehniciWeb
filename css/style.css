@@ -261,7 +261,7 @@ p {
     background:
         radial-gradient(720px 420px at 78% 18%, rgba(214, 177, 106, 0.24), transparent 62%),
         linear-gradient(130deg, rgba(18, 16, 14, 0.52), rgba(24, 21, 18, 0.34)),
-        url("../images/interior.jpg");
+        url("../images/interior.webp");
     background-size: cover;
     background-position: center;
     transform: scale(1.03);
@@ -1245,3 +1245,23 @@ p {
 }
 
 
+
+/* Honeypot field of the reservation form: invisible to people, still in the DOM for bots. */
+.reservation-form__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Featured product photo on the menu page */
+.menu-featured__image {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+}
+
+.menu-featured__image .media-image {
+    height: 100%;
+}

@@ -582,9 +582,13 @@ const PAGE_TRANSLATIONS = {
         en: 'Our offerings are balanced between classic precision and modern flavor expression.',
         ro: 'Oferta noastra echilibreaza precizia clasica cu expresia moderna a gustului.'
       },
+      '.menu-featured__title': {
+        en: 'Featured: Golden Latte',
+        ro: 'Recomandat: Golden Latte'
+      },
       '.menu-featured__desc': {
-        en: 'Vanilla bean gelato, double espresso, caramel dust, and gold-hued crisp.',
-        ro: 'Gelato cu vanilie, espresso dublu, pudra de caramel si crocant auriu.'
+        en: 'Turmeric-honey infusion with silky milk and warm spice notes.',
+        ro: 'Infuzie de turmeric si miere cu lapte catifelat si note calde de condimente.'
       }
     },
     attrs: [
@@ -594,14 +598,6 @@ const PAGE_TRANSLATIONS = {
         values: {
           en: 'Noir & Gold Cafe Home',
           ro: 'Noir & Gold Cafe Acasa'
-        }
-      },
-      {
-        selector: '.menu-featured__image',
-        attr: 'aria-label',
-        values: {
-          en: 'Featured item placeholder image',
-          ro: 'Imagine produs recomandat'
         }
       }
     ],

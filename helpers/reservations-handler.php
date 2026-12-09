@@ -34,41 +34,79 @@ function read_reservations() {
 
 
 function write_reservations($reservations) {
+    // Encode first: if this fails, the existing file must stay untouched.
+    $encoded = json_encode(array_values($reservations), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($encoded === false) {
+        return false;
+    }
 
     if (!is_dir(DATA_DIR)) {
         mkdir(DATA_DIR, 0755, true);
     }
-    
+
     $fileHandle = @fopen(RESERVATIONS_FILE, 'c+');
     if (!$fileHandle) {
         return false;
     }
-    
+
     if (!flock($fileHandle, LOCK_EX)) {
         fclose($fileHandle);
         return false;
     }
-    
-    try {
-        rewind($fileHandle);
-        ftruncate($fileHandle, 0);
-        
-        $encoded = json_encode($reservations, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-        if ($encoded === false) {
-            return false;
-        }
-        
-        $written = fwrite($fileHandle, $encoded . PHP_EOL);
-        
-        flock($fileHandle, LOCK_UN);
-        fclose($fileHandle);
-        
-        return $written > 0;
-    } catch (Exception $e) {
-        flock($fileHandle, LOCK_UN);
+
+    rewind($fileHandle);
+    ftruncate($fileHandle, 0);
+    $written = fwrite($fileHandle, $encoded . PHP_EOL);
+    fflush($fileHandle);
+    flock($fileHandle, LOCK_UN);
+    fclose($fileHandle);
+
+    return $written !== false && $written > 0;
+}
+
+
+/**
+ * Appends one reservation. Reading and writing happen under the same
+ * exclusive lock, so two simultaneous submissions cannot overwrite each other.
+ */
+function append_reservation(array $reservation) {
+    $encodedCheck = json_encode($reservation);
+    if ($encodedCheck === false) {
+        return false;
+    }
+
+    if (!is_dir(DATA_DIR)) {
+        mkdir(DATA_DIR, 0755, true);
+    }
+
+    $fileHandle = @fopen(RESERVATIONS_FILE, 'c+');
+    if (!$fileHandle) {
+        return false;
+    }
+
+    if (!flock($fileHandle, LOCK_EX)) {
         fclose($fileHandle);
         return false;
     }
+
+    rewind($fileHandle);
+    $decoded = json_decode((string) stream_get_contents($fileHandle), true);
+    $reservations = is_array($decoded) && array_is_list($decoded) ? $decoded : [];
+    $reservations[] = $reservation;
+
+    $encoded = json_encode($reservations, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $ok = false;
+    if ($encoded !== false) {
+        rewind($fileHandle);
+        ftruncate($fileHandle, 0);
+        $ok = fwrite($fileHandle, $encoded . PHP_EOL) !== false;
+        fflush($fileHandle);
+    }
+
+    flock($fileHandle, LOCK_UN);
+    fclose($fileHandle);
+
+    return $ok;
 }
 
 

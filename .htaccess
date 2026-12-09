@@ -1,0 +1,5 @@
+# Apache: block configuration files and dotfiles.
+<FilesMatch "^(config|router)\.php$|^\.">
+    Require all denied
+</FilesMatch>
+Options -Indexes

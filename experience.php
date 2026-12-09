@@ -17,21 +17,21 @@ include __DIR__ . '/partials/header.php';
         <div class="experience-cards__grid">
           <article class="experience-card">
             <div class="experience-card__image">
-              <img class="media-image" src="images/experience/cafe-atmosphere.png" alt="Morning Ritual" loading="lazy">
+              <img class="media-image" src="images/experience/cafe-atmosphere.webp" alt="Morning Ritual" fetchpriority="high">
             </div>
             <h3 class="experience-card__title">Morning Ritual</h3>
             <p class="experience-card__text">Bright aromas, calm interiors, and a focused start with handcrafted coffee.</p>
           </article>
           <article class="experience-card">
             <div class="experience-card__image">
-              <img class="media-image" src="images/experience/afternoon-focus.png" alt="Afternoon Focus" loading="lazy">
+              <img class="media-image" src="images/experience/afternoon-focus.webp" alt="Afternoon Focus">
             </div>
             <h3 class="experience-card__title">Afternoon Focus</h3>
             <p class="experience-card__text">A refined space for work, meetings, and thoughtful midday breaks.</p>
           </article>
           <article class="experience-card">
             <div class="experience-card__image">
-              <img class="media-image" src="images/experience/evening-lounge.png" alt="Evening Lounge" loading="lazy">
+              <img class="media-image" src="images/experience/evening-lounge.webp" alt="Evening Lounge">
             </div>
             <h3 class="experience-card__title">Evening Lounge</h3>
             <p class="experience-card__text">Ambient lighting and elegant pairings for slow, memorable evenings.</p>
@@ -45,49 +45,49 @@ include __DIR__ . '/partials/header.php';
         <h2 class="experience-gallery__title" id="experience-gallery-title">Gallery</h2>
         <div class="experience-gallery__grid">
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/noir-espresso.png" alt="Noir Espresso" loading="lazy">
+            <img class="media-image" src="images/menu/noir-espresso.webp" alt="Noir Espresso" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/ristretto-duo.png" alt="Ristretto Duo" loading="lazy">
+            <img class="media-image" src="images/menu/ristretto-duo.webp" alt="Ristretto Duo" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/macchiato-classico.png" alt="Macchiato Classico" loading="lazy">
+            <img class="media-image" src="images/menu/macchiato-classico.webp" alt="Macchiato Classico" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/golden-latte.png" alt="Golden Latte" loading="lazy">
+            <img class="media-image" src="images/menu/golden-latte.webp" alt="Golden Latte" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/velvet-mocha.png" alt="Velvet Mocha" loading="lazy">
+            <img class="media-image" src="images/menu/velvet-mocha.webp" alt="Velvet Mocha" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/noir-honey-flat-white.png" alt="Noir Honey Flat White" loading="lazy">
+            <img class="media-image" src="images/menu/noir-honey-flat-white.webp" alt="Noir Honey Flat White" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/nitro-noir.png" alt="Nitro Noir" loading="lazy">
+            <img class="media-image" src="images/menu/nitro-noir.webp" alt="Nitro Noir" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/amber-tonic-espresso.png" alt="Amber Tonic Espresso" loading="lazy">
+            <img class="media-image" src="images/menu/amber-tonic-espresso.webp" alt="Amber Tonic Espresso" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/iced-velvet-latte.png" alt="Iced Velvet Latte" loading="lazy">
+            <img class="media-image" src="images/menu/iced-velvet-latte.webp" alt="Iced Velvet Latte" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/gold-dust-tiramisu.png" alt="Gold Dust Tiramisu" loading="lazy">
+            <img class="media-image" src="images/menu/gold-dust-tiramisu.webp" alt="Gold Dust Tiramisu" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/dark-velvet-tart.png" alt="Dark Velvet Tart" loading="lazy">
+            <img class="media-image" src="images/menu/dark-velvet-tart.webp" alt="Dark Velvet Tart" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/citrus-creme-choux.png" alt="Citrus Creme Choux" loading="lazy">
+            <img class="media-image" src="images/menu/citrus-creme-choux.webp" alt="Citrus Creme Choux" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/brioche-royale-toast.png" alt="Brioche Royale Toast" loading="lazy">
+            <img class="media-image" src="images/menu/brioche-royale-toast.webp" alt="Brioche Royale Toast" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/avocado-noir.png" alt="Avocado Noir" loading="lazy">
+            <img class="media-image" src="images/menu/avocado-noir.webp" alt="Avocado Noir" loading="lazy">
           </figure>
           <figure class="experience-gallery__item">
-            <img class="media-image" src="images/menu/smoked-salmon-croissant.png" alt="Smoked Salmon Croissant" loading="lazy">
+            <img class="media-image" src="images/menu/smoked-salmon-croissant.webp" alt="Smoked Salmon Croissant" loading="lazy">
           </figure>
         </div>
       </div>

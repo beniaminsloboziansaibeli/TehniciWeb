@@ -17,6 +17,7 @@ for page in index about menu experience reserve; do
     | sed -E \
         -e 's/href="(index|about|menu|experience|reserve)\.php([?#"])/href="\1.html\2/g' \
         -e 's/action="reserve\.php"/action="reserve.html"/g' \
+        -e '/name="_csrf_token"/d' \
         -e 's/<html lang="([a-z]+)">/<html lang="\1" data-static-site>/' \
         -e 's/^<!DOCTYPE html>$/<!DOCTYPE html>\n<!-- Static snapshot generated from '"${page}"'.php by scripts\/build-static.sh. Do not edit by hand. -->/' \
     > "${page}.html"

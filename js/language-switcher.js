@@ -677,7 +677,8 @@ const PAGE_TRANSLATIONS = {
 const getPageName = () => {
   const path = window.location.pathname;
   const file = path.substring(path.lastIndexOf('/') + 1);
-  return file || 'index.php';
+  // Static snapshot pages (.html) share the translations of their PHP sources.
+  return (file || 'index.php').replace(/\.html$/, '.php');
 };
 
 const getStoredLanguage = () => {

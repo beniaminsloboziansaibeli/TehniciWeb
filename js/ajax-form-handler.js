@@ -10,7 +10,9 @@ const getJson = async (response) => {
 };
 
 const setMessage = (form, message, type = 'success') => {
-  const target = form.querySelector('[data-form-message]');
+  // The message box may sit inside the form (admin) or just before it (reserve page).
+  const target = form.querySelector('[data-form-message]')
+    || (form.parentElement && form.parentElement.querySelector('[data-form-message]'));
   if (!target) {
     return;
   }
@@ -162,6 +164,17 @@ document.addEventListener('submit', (event) => {
   }
 
   event.preventDefault();
+
+  // Static snapshot (GitHub Pages): there is no PHP backend to receive the form.
+  if (document.documentElement.hasAttribute('data-static-site')) {
+    clearFieldErrors(form);
+    const staticMessage = document.documentElement.lang === 'ro'
+      ? 'Aceasta este versiunea statica a site-ului (GitHub Pages), unde PHP nu ruleaza. Rezervarile online functioneaza cand proiectul ruleaza pe un server PHP (php -S localhost:8000).'
+      : 'This is the static preview of the site (GitHub Pages), where PHP does not run. Online reservations work when the project is served by PHP (php -S localhost:8000).';
+    setMessage(form, staticMessage, 'success');
+    return;
+  }
+
   handleFormSubmit(form).catch(() => {
     setMessage(form, 'The request could not be completed.', 'error');
   });

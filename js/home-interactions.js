@@ -144,7 +144,8 @@ const setupHeroRandomLink = () => {
     return;
   }
 
-  const localPages = ['about.php', 'menu.php', 'experience.php', 'reserve.php'];
+  const extension = document.documentElement.hasAttribute('data-static-site') ? '.html' : '.php';
+  const localPages = ['about', 'menu', 'experience', 'reserve'].map((page) => page + extension);
   const randomPage = localPages[Math.floor(Math.random() * localPages.length)];
 
   const labels = {

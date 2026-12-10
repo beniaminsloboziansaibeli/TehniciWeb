@@ -46,4 +46,4 @@ On the snapshot the reservation form shows a message explaining that bookings ne
 
 ## License
 
-Code: MIT, see [LICENSE](LICENSE). See [NOTICE](NOTICE) for the photos and video.
+Code: MIT, see [LICENSE](LICENSE).

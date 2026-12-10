@@ -43,3 +43,7 @@ GitHub Pages cannot run PHP, so the live link serves a static snapshot: `index.h
 ```
 
 On the snapshot the reservation form shows a message explaining that bookings need the PHP server; everything else (navigation, menu, language switcher, animations) works the same.
+
+## License
+
+Code: MIT, see [LICENSE](LICENSE). See [NOTICE](NOTICE) for the photos and video.

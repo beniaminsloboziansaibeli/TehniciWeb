@@ -2,6 +2,11 @@
 
 **Live (static preview):** https://beniaminsloboziansaibeli.github.io/TehniciWeb/
 
+<p>
+  <img src="docs/screenshots/desktop.webp" alt="Home page of Noir &amp; Gold Café on desktop: dark lounge photo, the headline “Noir Nights, Golden Mornings”, Explore Menu and Reserve a Table buttons" width="74%">
+  <img src="docs/screenshots/mobile.webp" alt="The same home page on a phone, with the navigation under the logo and full-width buttons" width="22%">
+</p>
+
 A five-page website for a café (home, our story, menu, experience, reservations & contact), built for the **Web Techniques** course at the Technical University of Moldova (UTM). It started as plain HTML/CSS/JS and grew a PHP backend for table reservations and an admin panel.
 
 - Semantic, accessible HTML (headings linked via `aria-labelledby`)
